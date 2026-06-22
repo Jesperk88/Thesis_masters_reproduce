@@ -53,11 +53,8 @@ data/test_merged_text.parquet
 data/dqa_merged_text.parquet
 data/embeddings_map.pkl
 ```
-
-The parquet files are processed tabular data, not vectors. They contain
-flattened search-result impressions with fields such as query text, item ID,
-item title/content, rank position, column indicator, click label, session ID,
-and DQA output where applicable. The vectors live in `data/embeddings_map.pkl`.
+These files can be found here:
+https://zenodo.org/records/20801753
 
 If you have the full artifact bundle, copy all four files into `data/`.
 
