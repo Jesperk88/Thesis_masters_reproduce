@@ -79,8 +79,9 @@ Verify the artifact checksums when the expected files are present:
 shasum -a 256 -c data/manifest.sha256
 ```
 
-The checksum command is expected to pass when the supplied embedding file and
-the processed parquet files match the thesis artifacts.
+This computes SHA-256 checksums for the supplied parquet and embedding files
+and verifies that they exactly match the thesis artifacts listed in
+`data/manifest.sha256`.
 
 ## Reproduce Results
 
