@@ -1,0 +1,39 @@
+# Ignore large/generated datasets by default.
+data/*
+!data/README.md
+!data/manifest.sha256
+models/*
+!models/README.md
+results/*
+!results/README.md
+
+# Keep exploratory/development material out of the clean examiner repo.
+archive/
+notebooks/
+/Fig_4_learned_bias_true_layout.pdf
+
+# Ignore generated ML/data artifacts unless explicitly force-added.
+*.parquet
+*.feather
+*.npy
+*.npz
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.csv
+*.tsv
+!Fig_4_learned_bias_values.csv
+
+# Ignore Jupyter checkpoint files
+.ipynb_checkpoints/
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+.DS_Store
+
+# Ignore Virtual Environments & Libraries
+.venv/
+venv/
+env/

@@ -1,0 +1,8 @@
+name: thesis-repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.14
+  - pip=24.3.1
+  - pip:
+      - -r requirements.txt

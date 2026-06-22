@@ -1,0 +1,61 @@
+{
+  "project": {
+    "name": "Thesis_masters",
+    "description": "MSc thesis repository for CTR prediction, position bias, PAL models, and the Qilin dataset."
+  },
+  "seed": 42,
+  "paths": {
+    "data_dir": "data",
+    "figures_dir": "figures",
+    "models_dir": "models",
+    "results_dir": "results"
+  },
+  "qilin": {
+    "huggingface_dataset": "THUIR/Qilin",
+    "subsets": [
+      "search_train",
+      "search_test",
+      "dqa",
+      "notes"
+    ]
+  },
+  "artifacts": {
+    "processed_data": [
+      "data/train_merged_text.parquet",
+      "data/test_merged_text.parquet",
+      "data/dqa_merged_text.parquet"
+    ],
+    "precomputed_embeddings": "data/embeddings_map.pkl",
+    "model_candidates": {
+      "standard_pal": [
+        "models/standard_pal_best.pth",
+        "standard_pal_best.pth"
+      ],
+      "dqa_pal": [
+        "models/dqa_pal_best.pth",
+        "dqa_pal_best.pth"
+      ],
+      "lr_standard": [
+        "models/lr_standard.pkl",
+        "lr_standard.pkl"
+      ],
+      "lr_dqa": [
+        "models/lr_dqa.pkl",
+        "lr_dqa.pkl"
+      ]
+    },
+    "reported_outputs": [
+      "figures/Fig_1_CTR_decay.pdf",
+      "figures/Fig_2_layout_bias_sq1.pdf",
+      "figures/Fig_3_pbm_examination_curve.pdf",
+      "figures/Fig_4_learned_bias_true_layout.pdf",
+      "Fig_4_learned_bias_values.csv",
+      "Fig_4_learned_bias_values.tex"
+    ]
+  },
+  "embedding_generation": {
+    "enabled_by_default": false,
+    "allow_env_var": "ALLOW_EMBEDDING_REGENERATION",
+    "model_name": "shibing624/text2vec-base-chinese"
+  }
+}
