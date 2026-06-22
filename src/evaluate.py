@@ -6,7 +6,7 @@ Evaluates the Standard models on held-out search_test and the DQA-present
 models on the same internal DQA validation split used during training.
 
 Extracts the learned Position Bias curve from the PAL examination pathway
-and outputs it as 'figures/Fig_4_learned_bias_true_layout.pdf'.
+and outputs it as 'figures/Fig_5_learned_examination_probabilities.pdf'.
 """
 
 import csv
@@ -33,8 +33,8 @@ from splits import get_session_split_indices
 VAL_SPLIT = 0.1
 BATCH_SIZE = 2048
 FIGURES_DIR = configured_dir("figures_dir")
-LEARNED_BIAS_CSV = project_path("Fig_4_learned_bias_values.csv")
-LEARNED_BIAS_TEX = project_path("Fig_4_learned_bias_values.tex")
+LEARNED_BIAS_CSV = project_path("Table_7_learned_examination_probabilities.csv")
+LEARNED_BIAS_TEX = project_path("Table_7_learned_examination_probabilities.tex")
 FIGURE_SIZE = (10, 6)
 AXIS_LABEL_SIZE = 16
 TICK_LABEL_SIZE = 14
@@ -147,8 +147,8 @@ def save_learned_bias_table(rows, csv_path=LEARNED_BIAS_CSV, tex_path=LEARNED_BI
     latex_lines = [
         "\\begin{table}[htbp]",
         "\\centering",
-        "\\caption{Learned examination bias values extracted from Figure 4.}",
-        "\\label{tab:learned-bias-values}",
+        "\\caption{Learned examination probabilities extracted from Figure 5.}",
+        "\\label{tab:learned-examination-probabilities}",
         "\\begin{tabular}{rcc}",
         "\\hline",
         "Position & Standard $P(E)$ & DQA $P(E)$ \\\\",
@@ -228,7 +228,7 @@ def extract_and_plot_curves(pal_std, pal_dqa, emb_map, device):
 
     # Save exactly as required for the thesis LaTeX
     FIGURES_DIR.mkdir(exist_ok=True)
-    file_name = FIGURES_DIR / 'Fig_4_learned_bias_true_layout.pdf'
+    file_name = FIGURES_DIR / 'Fig_5_learned_examination_probabilities.pdf'
     plt.savefig(file_name, bbox_inches='tight', dpi=EXPORT_DPI)
     plt.close()
     print(f"Saved learned bias curve to {file_name}")

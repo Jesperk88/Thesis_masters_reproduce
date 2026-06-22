@@ -10,7 +10,6 @@ results/*
 # Keep exploratory/development material out of the clean examiner repo.
 archive/
 notebooks/
-/Fig_4_learned_bias_true_layout.pdf
 
 # Ignore generated ML/data artifacts unless explicitly force-added.
 *.parquet
@@ -23,7 +22,7 @@ notebooks/
 *.pkl
 *.csv
 *.tsv
-!Fig_4_learned_bias_values.csv
+!Table_7_learned_examination_probabilities.csv
 
 # Ignore Jupyter checkpoint files
 .ipynb_checkpoints/

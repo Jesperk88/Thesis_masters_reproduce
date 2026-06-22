@@ -5,11 +5,11 @@
 This repository supports two reproduction levels:
 
 1. Behavioral SQ1/SQ2 outputs from raw Qilin data: descriptive statistics,
-   two-proportion z-tests, position tests, PBM examination curves, and Figures
-   1-3.
+   two-proportion z-tests, position tests, PBM examination curves, and thesis
+   Figures 2-4.
 2. Model-result reproduction from processed parquet files, precomputed
    embeddings, and model checkpoints: logistic-regression and PAL metrics,
-   learned examination curve Figure 4, and learned-bias values.
+   thesis Figure 5, and Appendix Table 7 learned examination probabilities.
 
 Embedding generation is deliberately disabled in the default workflow.
 
@@ -67,13 +67,13 @@ Check that required artifacts are present:
 python run_all.py --mode check
 ```
 
-Reproduce behavioral statistics and Figures 1-3 from Qilin:
+Reproduce behavioral statistics and thesis Figures 2-4 from Qilin:
 
 ```bash
 python run_all.py --mode behavioral
 ```
 
-Reproduce model metrics and Figure 4 from existing artifacts:
+Reproduce model metrics, thesis Figure 5, and Appendix Table 7 from existing artifacts:
 
 ```bash
 python run_all.py --mode evaluate
@@ -102,7 +102,7 @@ HuggingFace dataset revisions, and any retraining done on different hardware.
 
 ## Expected Reported Values
 
-The submitted thesis PDF used for this audit was successfully extracted with
+The submitted thesis PDF used for verification was successfully extracted with
 `pdftotext`.
 
 The final thesis reports:
@@ -120,7 +120,7 @@ The final thesis reports:
   - Logistic Regression, DQA-present: ROC-AUC `0.6085`, LogLoss `0.4925`
   - DQA-Aware PAL, DQA-present: ROC-AUC `0.6458`, LogLoss `0.4808`
 - Table 7 learned examination probabilities match
-  `Fig_4_learned_bias_values.csv` to four decimals.
+  `Table_7_learned_examination_probabilities.csv` to four decimals.
 
 The current evaluator produces the final semantic LR/PAL table from the
 root/model artifacts and writes the exact run log to

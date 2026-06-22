@@ -45,12 +45,12 @@
       ]
     },
     "reported_outputs": [
-      "figures/Fig_1_CTR_decay.pdf",
-      "figures/Fig_2_layout_bias_sq1.pdf",
-      "figures/Fig_3_pbm_examination_curve.pdf",
-      "figures/Fig_4_learned_bias_true_layout.pdf",
-      "Fig_4_learned_bias_values.csv",
-      "Fig_4_learned_bias_values.tex"
+      "figures/Fig_2_CTR_decay.pdf",
+      "figures/Fig_3_row_column_ctr.pdf",
+      "figures/Fig_4_normalised_ctr_examination_proxy.pdf",
+      "figures/Fig_5_learned_examination_probabilities.pdf",
+      "Table_7_learned_examination_probabilities.csv",
+      "Table_7_learned_examination_probabilities.tex"
     ]
   },
   "embedding_generation": {

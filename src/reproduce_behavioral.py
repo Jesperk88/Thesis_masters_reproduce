@@ -59,7 +59,7 @@ def save_ctr_decay(base_imp: pd.DataFrame, dqa_imp: pd.DataFrame) -> None:
     plt.ylabel("Click-Through Rate (%)")
     plt.xticks(range(1, 11))
     plt.tight_layout()
-    plt.savefig(figure_path("Fig_1_CTR_decay.pdf"), bbox_inches="tight", dpi=EXPORT_DPI)
+    plt.savefig(figure_path("Fig_2_CTR_decay.pdf"), bbox_inches="tight", dpi=EXPORT_DPI)
     plt.close()
 
 
@@ -91,7 +91,7 @@ def save_layout_bias(base_imp: pd.DataFrame, dqa_imp: pd.DataFrame) -> pd.DataFr
     )
     g.set_axis_labels("Row Depth", "Click-Through Rate (%)")
     g.set_titles("{col_name}")
-    plt.savefig(figure_path("Fig_2_layout_bias_sq1.pdf"), bbox_inches="tight", dpi=EXPORT_DPI)
+    plt.savefig(figure_path("Fig_3_row_column_ctr.pdf"), bbox_inches="tight", dpi=EXPORT_DPI)
     plt.close()
     return layout_ctr
 
@@ -141,7 +141,11 @@ def save_pbm(base_imp: pd.DataFrame, dqa_imp: pd.DataFrame) -> pd.DataFrame:
     plt.legend()
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()
-    plt.savefig(figure_path("Fig_3_pbm_examination_curve.pdf"), bbox_inches="tight", dpi=EXPORT_DPI)
+    plt.savefig(
+        figure_path("Fig_4_normalised_ctr_examination_proxy.pdf"),
+        bbox_inches="tight",
+        dpi=EXPORT_DPI,
+    )
     plt.close()
     return comparison_df
 
