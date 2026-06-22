@@ -22,7 +22,6 @@ notebooks/
 *.pkl
 *.csv
 *.tsv
-!Table_7_learned_examination_probabilities.csv
 
 # Ignore Jupyter checkpoint files
 .ipynb_checkpoints/

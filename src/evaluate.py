@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score, log_loss
 
 # Import custom architecture
-from config import configured_dir, data_path, model_input_path, project_path, ensure_output_dirs
+from config import configured_dir, data_path, model_input_path, result_path, ensure_output_dirs
 from dataset import StandardImpressionDataset, DQAImpressionDataset, load_embedding_map
 from models_final import DualTowerPAL
 from splits import get_session_split_indices
@@ -33,8 +33,8 @@ from splits import get_session_split_indices
 VAL_SPLIT = 0.1
 BATCH_SIZE = 2048
 FIGURES_DIR = configured_dir("figures_dir")
-LEARNED_BIAS_CSV = project_path("Table_7_learned_examination_probabilities.csv")
-LEARNED_BIAS_TEX = project_path("Table_7_learned_examination_probabilities.tex")
+LEARNED_BIAS_CSV = result_path("table_7_learned_examination_probabilities.csv")
+LEARNED_BIAS_TEX = result_path("table_7_learned_examination_probabilities.tex")
 FIGURE_SIZE = (10, 6)
 AXIS_LABEL_SIZE = 16
 TICK_LABEL_SIZE = 14
@@ -167,7 +167,7 @@ def save_learned_bias_table(rows, csv_path=LEARNED_BIAS_CSV, tex_path=LEARNED_BI
     with open(tex_path, "w", encoding="utf-8") as f:
         f.write("\n".join(latex_lines))
 
-    print("\nLearned bias values table")
+    print("\nAppendix Table 7: Learned examination probabilities")
     print("-" * 52)
     print(f"{headers[0]:<10} | {headers[1]:<14} | {headers[2]:<10}")
     print("-" * 52)
@@ -178,11 +178,11 @@ def save_learned_bias_table(rows, csv_path=LEARNED_BIAS_CSV, tex_path=LEARNED_BI
             f"{row['DQA P(E)']:<10.6f}"
         )
     print("-" * 52)
-    print(f"Saved learned bias values to {csv_path} and {tex_path}")
+    print(f"Saved Appendix Table 7 outputs to {csv_path} and {tex_path}")
 
 
 def extract_and_plot_curves(pal_std, pal_dqa, emb_map, device):
-    print("Extracting internal P(E) representations for Figure 4...")
+    print("Extracting internal P(E) representations for thesis Figure 5...")
     pal_std.eval()
     pal_dqa.eval()
 
@@ -274,8 +274,9 @@ if __name__ == "__main__":
     # 6. Extract the Plot
     extract_and_plot_curves(pal_std, pal_dqa, emb_map, device)
 
-    # 7. Print the Thesis Results Table
-    print("\n\n" + "=" * 70)
+    # 7. Print thesis Table 2
+    print("\n\nTable 2: Predictive performance summary")
+    print("=" * 70)
     print(f"{'Model Architecture':<32} | {'Environment':<12} | {'ROC-AUC':<8} | {'LogLoss':<8}")
     print("-" * 70)
     print(f"{'Logistic Regression (Semantic)':<32} | {'Standard':<12} | {std_lr_metrics[0]:.4f}   | {std_lr_metrics[1]:.4f}")

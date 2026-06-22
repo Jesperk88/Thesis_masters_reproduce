@@ -9,6 +9,14 @@ The repository expects these runtime files:
 | `dqa_merged_text.parquet` | Processed valid DQA impressions with note text and `dqa_output` |
 | `embeddings_map.pkl` | Precomputed query, DQA, and item embeddings |
 
+The parquet files are **not** the embedding vectors. They are columnar table
+files containing one row per search-result impression: query text, item ID,
+note title/content, rank position, left/right column indicator, click label,
+session/search identifiers, and DQA output for DQA-present sessions.
+
+The actual 768-dimensional vectors are stored separately in
+`embeddings_map.pkl`, keyed by query text, DQA output text, and item/note ID.
+
 The parquet files can be regenerated with:
 
 ```bash

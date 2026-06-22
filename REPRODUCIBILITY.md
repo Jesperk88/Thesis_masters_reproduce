@@ -41,10 +41,10 @@ data/train_merged_text.parquet
 data/test_merged_text.parquet
 data/dqa_merged_text.parquet
 data/embeddings_map.pkl
-standard_pal_best.pth or models/standard_pal_best.pth
-dqa_pal_best.pth or models/dqa_pal_best.pth
-lr_standard.pkl or models/lr_standard.pkl
-lr_dqa.pkl or models/lr_dqa.pkl
+models/standard_pal_best.pth
+models/dqa_pal_best.pth
+models/lr_standard.pkl
+models/lr_dqa.pkl
 ```
 
 The parquet files can be rebuilt from HuggingFace:
@@ -120,7 +120,7 @@ The final thesis reports:
   - Logistic Regression, DQA-present: ROC-AUC `0.6085`, LogLoss `0.4925`
   - DQA-Aware PAL, DQA-present: ROC-AUC `0.6458`, LogLoss `0.4808`
 - Table 7 learned examination probabilities match
-  `Table_7_learned_examination_probabilities.csv` to four decimals.
+  `results/table_7_learned_examination_probabilities.csv` to four decimals.
 
 The current evaluator produces the final semantic LR/PAL table from the
 root/model artifacts and writes the exact run log to

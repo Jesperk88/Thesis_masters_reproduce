@@ -23,6 +23,12 @@ FIGURE_SIZE = (10, 6)
 EXPORT_DPI = 300
 
 
+def print_table(title: str, df: pd.DataFrame, formatters: dict | None = None) -> None:
+    print(f"\n{title}")
+    print("-" * len(title))
+    print(df.to_string(index=False, formatters=formatters or {}))
+
+
 def cohens_h(p1: float, p2: float) -> float:
     return 2 * (math.asin(math.sqrt(p1)) - math.asin(math.sqrt(p2)))
 
@@ -114,7 +120,10 @@ def save_pbm(base_imp: pd.DataFrame, dqa_imp: pd.DataFrame) -> pd.DataFrame:
         comparison_df["Absolute_Difference"]
         / comparison_df["examination_prob_Standard"]
     ) * 100
-    comparison_df.to_csv(result_path("sq2_pbm_parameters.csv"), index=False)
+    comparison_df.to_csv(
+        result_path("table_4_normalised_ctr_examination_proxy.csv"),
+        index=False,
+    )
 
     plt.figure(figsize=FIGURE_SIZE)
     plt.plot(
@@ -212,11 +221,106 @@ def main() -> None:
                 "Significant_p_lt_0_05": pos_p < 0.05,
             }
         )
-    pd.DataFrame(rows).to_csv(result_path("sq1_position_tests.csv"), index=False)
+    position_tests = pd.DataFrame(rows)
+    position_tests.to_csv(result_path("table_3_ctr_position_tests.csv"), index=False)
 
     save_ctr_decay(base_imp, dqa_imp)
-    save_layout_bias(base_imp, dqa_imp)
-    save_pbm(base_imp, dqa_imp)
+    layout_ctr = save_layout_bias(base_imp, dqa_imp)
+    proxy_table = save_pbm(base_imp, dqa_imp)
+
+    table_1 = (
+        position_tests[["Position", "Base_CTR", "DQA_CTR"]]
+        .merge(
+            proxy_table[
+                [
+                    "position",
+                    "examination_prob_Standard",
+                    "examination_prob_DQA",
+                ]
+            ],
+            left_on="Position",
+            right_on="position",
+        )
+        .query("Position <= 5")
+        .drop(columns=["position"])
+        .rename(
+            columns={
+                "Position": "Rank",
+                "Base_CTR": "Standard Empirical CTR",
+                "examination_prob_Standard": "Standard Examination Proxy",
+                "DQA_CTR": "DQA Empirical CTR",
+                "examination_prob_DQA": "DQA Examination Proxy",
+            }
+        )
+    )
+    table_1.to_csv(
+        result_path("table_1_empirical_ctr_examination_proxy.csv"),
+        index=False,
+    )
+
+    print_table(
+        "Table 1: Empirical CTR and normalised CTR-based examination proxies",
+        table_1,
+        {
+            "Standard Empirical CTR": "{:.4f}".format,
+            "Standard Examination Proxy": "{:.4f}".format,
+            "DQA Empirical CTR": "{:.4f}".format,
+            "DQA Examination Proxy": "{:.4f}".format,
+        },
+    )
+
+    table_3 = position_tests.rename(
+        columns={
+            "Position": "Rank",
+            "Base_CTR": "Standard CTR",
+            "DQA_CTR": "DQA CTR",
+            "Diff_Base_DQA": "Abs. Difference",
+            "p_value": "p-value",
+            "Cohen_h": "Cohen's h",
+        }
+    )
+    print_table(
+        "Appendix Table 3: CTR statistical results",
+        table_3[
+            [
+                "Rank",
+                "Standard CTR",
+                "DQA CTR",
+                "Abs. Difference",
+                "p-value",
+                "Cohen's h",
+                "Significant_p_lt_0_05",
+            ]
+        ],
+        {
+            "Standard CTR": "{:.4f}".format,
+            "DQA CTR": "{:.4f}".format,
+            "Abs. Difference": "{:.4f}".format,
+            "p-value": lambda value: "< 0.0001" if value < 0.0001 else f"{value:.4f}",
+            "Cohen's h": "{:.4f}".format,
+        },
+    )
+
+    table_4 = proxy_table.rename(
+        columns={
+            "position": "Rank",
+            "examination_prob_Standard": "Standard Proxy E",
+            "examination_prob_DQA": "DQA-Present Proxy E",
+            "Absolute_Difference": "Difference (Standard - DQA)",
+            "Relative_Drop_Pct": "Relative Difference vs. Standard (%)",
+        }
+    )
+    print_table(
+        "Appendix Table 4: Normalised CTR-based examination proxies",
+        table_4,
+        {
+            "Standard Proxy E": "{:.4f}".format,
+            "DQA-Present Proxy E": "{:.4f}".format,
+            "Difference (Standard - DQA)": "{:.4f}".format,
+            "Relative Difference vs. Standard (%)": "{:.2f}".format,
+        },
+    )
+
     print(f"Standard Baseline Impressions: {nobs_base:,}")
     print(f"DQA-Present Impressions: {nobs_dqa:,}")
     print(f"Standard Baseline CTR: {ctr_base:.4%}")

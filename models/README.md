@@ -1,14 +1,14 @@
 # Model Artifacts
 
-New training runs write checkpoints and logistic-regression models here.
-
-For backwards compatibility, the evaluator also accepts the legacy root-level
-files already present in the repository:
+This directory contains the checked-in final thesis model artifacts used by
+`python run_all.py --mode evaluate`:
 
 - `standard_pal_best.pth`
 - `dqa_pal_best.pth`
 - `lr_standard.pkl`
 - `lr_dqa.pkl`
+
+New training runs also write checkpoints and logistic-regression models here.
 
 To retrain with precomputed embeddings:
 

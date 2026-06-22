@@ -28,20 +28,16 @@
     "precomputed_embeddings": "data/embeddings_map.pkl",
     "model_candidates": {
       "standard_pal": [
-        "models/standard_pal_best.pth",
-        "standard_pal_best.pth"
+        "models/standard_pal_best.pth"
       ],
       "dqa_pal": [
-        "models/dqa_pal_best.pth",
-        "dqa_pal_best.pth"
+        "models/dqa_pal_best.pth"
       ],
       "lr_standard": [
-        "models/lr_standard.pkl",
-        "lr_standard.pkl"
+        "models/lr_standard.pkl"
       ],
       "lr_dqa": [
-        "models/lr_dqa.pkl",
-        "lr_dqa.pkl"
+        "models/lr_dqa.pkl"
       ]
     },
     "reported_outputs": [
@@ -49,8 +45,11 @@
       "figures/Fig_3_row_column_ctr.pdf",
       "figures/Fig_4_normalised_ctr_examination_proxy.pdf",
       "figures/Fig_5_learned_examination_probabilities.pdf",
-      "Table_7_learned_examination_probabilities.csv",
-      "Table_7_learned_examination_probabilities.tex"
+      "results/table_1_empirical_ctr_examination_proxy.csv",
+      "results/table_3_ctr_position_tests.csv",
+      "results/table_4_normalised_ctr_examination_proxy.csv",
+      "results/table_7_learned_examination_probabilities.csv",
+      "results/table_7_learned_examination_probabilities.tex"
     ]
   },
   "embedding_generation": {
