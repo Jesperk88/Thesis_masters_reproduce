@@ -7,7 +7,7 @@ reported results from Jesper Kooijman's MSc thesis:
 Interfaces with Deep Query Answering Modules**
 
 The repository is intentionally configured **not to regenerate text
-embeddings**. The precomputed embedding file must be supplied separately.
+embeddings**. The precomputed embedding file is supplied below.
 
 ## What This Reproduces
 
